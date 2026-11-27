@@ -633,9 +633,12 @@ td {
                                 </a>
 
                                 <a href="editresident.php?id=<?php echo (int)$row['id']; ?>"
-                                   class="action-btn edit">
-                                    <i class="bi bi-pencil"></i> Edit
-                                </a>
+   class="edit-btn"
+   title="Edit Resident">
+
+    <i class="bi bi-pencil"></i>
+
+</a>
 
                             </td>
 
