@@ -53,7 +53,7 @@ if (!$society) {
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $society_name = trim($_POST['society_name'] ?? '');
-    $location     = trim($_POST['location'] ?? '');
+  
     $email        = trim($_POST['email'] ?? '');
     $phone        = trim($_POST['phone'] ?? '');
     $status       = trim($_POST['status'] ?? '');
@@ -62,7 +62,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     if (
         $society_name === '' ||
-        $location === '' ||
+      
         !filter_var($email, FILTER_VALIDATE_EMAIL) ||
         $phone === '' ||
         !in_array($status, $allowed_status, true)
@@ -71,33 +71,29 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $message_type = "error";
 
     } else {
+$update = mysqli_prepare(
+    $conn,
+    "UPDATE societies
+     SET society_name = ?,
+         email = ?,
+         phone = ?,
+         status = ?
+     WHERE id = ?"
+);
 
-        $update = mysqli_prepare(
-            $conn,
-            "UPDATE societies
-             SET society_name = ?,
-                 location = ?,
-                 email = ?,
-                 phone = ?,
-                 status = ?
-             WHERE id = ?"
-        );
+if (!$update) {
+    die("Update Query Error: " . mysqli_error($conn));
+}
 
-        if (!$update) {
-            die("Update Query Error: " . mysqli_error($conn));
-        }
-
-        mysqli_stmt_bind_param(
-            $update,
-            "sssssi",
-            $society_name,
-            $location,
-            $email,
-            $phone,
-            $status,
-            $id
-        );
-
+mysqli_stmt_bind_param(
+    $update,
+    "ssssi",
+    $society_name,
+    $email,
+    $phone,
+    $status,
+    $id
+);
         if (mysqli_stmt_execute($update)) {
 
             mysqli_stmt_close($update);
@@ -116,7 +112,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     // Keep submitted values if validation/update fails
     $society['society_name'] = $society_name;
-    $society['location'] = $location;
+
     $society['email'] = $email;
     $society['phone'] = $phone;
     $society['status'] = $status;
@@ -440,15 +436,7 @@ body {
                     >
                 </div>
 
-                <div class="form-group">
-                    <label>Location</label>
-                    <input
-                        type="text"
-                        name="location"
-                        value="<?php echo clean($society['location'] ?? ''); ?>"
-                        required
-                    >
-                </div>
+                
 
                 <div class="form-group">
                     <label>Email Address</label>

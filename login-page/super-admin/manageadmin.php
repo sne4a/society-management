@@ -470,6 +470,10 @@ td {
     </div>
 
 </div>
+   <a href="editadmin.php?id=<?php echo (int)$row['id']; ?>"
+   class="edit-btn">
+    <i class="bi bi-pencil"></i>
+</a>
 
 
 <!-- MAIN CONTENT -->
@@ -537,6 +541,7 @@ td {
         </div>
 
     </div>
+ 
 
 
     <!-- ADMINISTRATOR TABLE -->
